@@ -1,0 +1,1 @@
+source: https://github.com/gokayfem/shader-skills commit c6b9cbd0deab5a3ccc1bdc62285e6c07d9669e60, v3.0.0, MIT, installed 2026-12-13

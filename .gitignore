@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+__pycache__/
+index/usage.jsonl
+examples/*/audio/*.wav
+examples/*/audio/*.mp3
+examples/*/audio/lines/
+picks.jsonl
+keys.json

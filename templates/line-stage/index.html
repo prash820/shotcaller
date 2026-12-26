@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Line stage reel</title>
+<style>
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(../../vendor/fonts/InstrumentSerif-Italic.ttf) format("truetype"); font-display: block; }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url(../../vendor/fonts/Montserrat-SemiBold.ttf) format("truetype"); font-display: block; }
+:root { --bg: #060A09; --glow: #0E2B27; --ink: #F2EFE6; --dim: #7F8A86; --faint: #2A3331; --accent: #6FD8C8; --gold: #E9C46A;
+  --serif: "Instrument Serif", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Montserrat", -apple-system, "SF Pro Display", system-ui, "Helvetica Neue", "Segoe UI", sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); }
+body { position: relative; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+#glow { position: absolute; inset: 0; }
+#stage { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.el { position: absolute; opacity: 0; will-change: transform, opacity; }
+.el svg { display: block; overflow: visible; }
+.dr { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.word { font-family: var(--serif); font-style: italic; font-weight: 400; white-space: nowrap; line-height: 1; letter-spacing: -0.01em; text-shadow: 0 6px 40px rgba(0,0,0,0.75); }
+.label, .cap { font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; line-height: 1.5; }
+.icon .cap { position: absolute; left: -90px; right: -90px; bottom: 0; text-align: center; opacity: 0.78; }
+.photo { overflow: hidden; border: 1.5px solid rgba(242,239,230,0.55); box-shadow: 0 18px 60px rgba(0,0,0,0.6), 0 0 80px rgba(111,216,200,0.10); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.drawing img { display: block; width: 100%; height: 100%; object-fit: contain; }
+svg text { font-family: var(--sans); font-weight: 600; }
+svg text.sp { letter-spacing: 0.16em; }
+svg text.num { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.face { position: absolute; inset: 0; overflow: hidden; }
+.face video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6,10,9,0.55) 0%, rgba(6,10,9,0) 22%, rgba(6,10,9,0) 60%, rgba(6,10,9,0.8) 100%); }
+#seam { position: absolute; left: 0; top: 0; z-index: 400; }
+#spk { position: absolute; left: 0; width: 1080px; overflow: hidden; z-index: 401; }
+#spk video { position: absolute; left: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#spk .side { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 95% at 50% 55%, rgba(6,10,9,0) 55%, var(--bg) 100%); }
+#spk .top { position: absolute; left: 0; top: 0; width: 1080px; height: 170px; background: linear-gradient(to bottom, var(--bg) 0%, rgba(6,10,9,0) 100%); }
+/* captions: one line at a time; each word lights up as it is said; the key word is underlined */
+#cap { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; z-index: 1000; }
+#cap b { display: inline-block; font-weight: 600; background: rgba(6,10,9,0.72); padding: 6px 26px 10px; border-radius: 20px; }
+#cap span { color: var(--dim); margin: 0 7px; }
+#cap span.on { color: var(--ink); }
+#cap span.key { border-bottom: 3px solid var(--accent); }
+#end { position: absolute; left: 72px; right: 72px; text-align: center; opacity: 0; z-index: 1000; }
+#end b { display: block; font-size: 40px; font-weight: 600; letter-spacing: 0.02em; color: var(--accent); }
+#end p { margin-top: 18px; font-size: 24px; font-weight: 500; line-height: 1.45; color: rgba(242,239,230,0.6); }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<div id="stage"></div>
+<svg id="seam" width="1080" height="1920"></svg>
+<div id="spk"></div>
+<div id="cap"></div>
+<div id="end"></div>
+<script type="module" src="stage.js"></script>
+</body>
+</html>

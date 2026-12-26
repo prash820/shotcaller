@@ -1,0 +1,750 @@
+{
+ "gates": {
+  "paid": "Costs money or credits: state the cost and get a yes for each call",
+  "download": "Fetches third-party media or software: needs a go-ahead each time",
+  "licence": "Third-party licence: keep its notice, follow its terms",
+  "posts": "Publishes outward: only on an explicit yes",
+  "never": "Do not use"
+ },
+ "entries": [
+  {
+   "id": "rules-house",
+   "kind": "rules",
+   "name": "House rules (every film)",
+   "streams": [
+    "all"
+   ],
+   "must": [
+    "Send the four-line brief (posts, watches, leaves knowing, must not say) and wait for a yes before any script",
+    "Every number comes from a source read for this film and listed in FACTS.md",
+    "The person hears the voice before a full render",
+    "1080 x 1920, 30 fps, -14 LUFS, true peak at or under -1 dBFS",
+    "Sentence case, no hashtags, no em dashes",
+    "Credit sources on the end card with month and year; label your own calculations",
+    "Frame 0 is a finished hook; no frozen picture over 1 s except the end card",
+    "Brightness runs one way through a run of shots, never alternating",
+    "Check stills before a full render; long renders run with sleep held off",
+    "Hand over with the line: checked by stills, a loudness reading, a freeze check and a transcript; not watched or listened to"
+   ],
+   "never": [
+    "Spend, download, post or schedule without a go-ahead for that action",
+    "Name or show a reference creator in anything shared; copy the grammar, never the content",
+    "Generate people, logos, badges or real documents",
+    "Clone or imitate a real person's voice without written permission",
+    "Use another company's client names, numbers or testimonials as your own proof",
+    "Ship third-party code or docs whose licence does not allow it",
+    "Overwrite a draft someone has already seen"
+   ]
+  },
+  {
+   "id": "rules-brand-story",
+   "kind": "rules",
+   "name": "Brand story rules (explainers, service-provider films, launch films)",
+   "streams": [
+    "all"
+   ],
+   "applies_to": [
+    "explainer",
+    "service-provider film",
+    "launch film"
+   ],
+   "must": [
+    "Answer 'what is in it for the brand?' in the brief; name the one result the brand gets and make the last beat ask for it",
+    "Hook on a big, plain fact the viewer already lives in (model: '100 million people use ChatGPT every day'); check the number against a live source first",
+    "Build on the StoryBrand frame (Donald Miller, Building a StoryBrand): the customer is the hero with a problem, the brand is the guide with a plan, then a call to action, what failure costs, what success looks like",
+    "Use emotion: name the feeling the film starts on and the one it ends on, and let the picture carry it"
+   ],
+   "never": [
+    "Open on the brand's name, its services or a feature list",
+    "Make the brand the hero of the story"
+   ]
+  },
+  {
+   "id": "rules-edit-taste",
+   "kind": "rules",
+   "name": "Edit taste (learned from review notes)",
+   "streams": [
+    "all"
+   ],
+   "source": "Each line is a note a reviewer gave on a draft, December 2026. Add to it after every review.",
+   "must": [
+    "Captions sit on a dark rounded backing and never cover the subject, a logo or a scoreboard",
+    "During the hook the caption sits low, under the title",
+    "The title card is poster type: condensed black capitals with the key word on a tilted colour block",
+    "The voice runs at natural speed; numbers get a hold after them",
+    "Audition voices and let the person pick by ear"
+   ],
+   "never": [
+    "Numbered chrome numerals (1, 2, 3) over each point",
+    "A white rounded pill as the title card",
+    "Speeding the voice up to hit a length",
+    "A stock announcer or stereotyped regional voice"
+   ]
+  },
+  {
+   "id": "method-build-order",
+   "kind": "method",
+   "name": "Build order",
+   "job": "The order that avoids rework: the voice sets the clock, so it comes before the picture",
+   "steps": [
+    "Recipe and rules from the index",
+    "Four-line brief, wait for yes",
+    "Facts with sources, then the script",
+    "Voice auditions, the person picks, generate one file per line",
+    "Mix: place lines, bed, master; read timings",
+    "Scene timed to the lines",
+    "Edit layer: title, captions, pop-ups, end card",
+    "Stills, fix, full render, measure",
+    "Hand over with what was and was not checked",
+    "Log the verdict and turn notes into rules"
+   ]
+  },
+  {
+   "id": "check-brief",
+   "kind": "check",
+   "name": "Four-line brief",
+   "job": "Posts, watches, leaves knowing, must not say: sent and approved before any script",
+   "tags": [
+    "hitl"
+   ]
+  },
+  {
+   "id": "check-facts",
+   "kind": "check",
+   "name": "Facts sheet",
+   "job": "Every on-screen and spoken number appears in FACTS.md with a source and date"
+  },
+  {
+   "id": "check-voice-heard",
+   "kind": "check",
+   "name": "Voice heard",
+   "job": "The person has listened to the chosen voice before the full render",
+   "tags": [
+    "hitl"
+   ]
+  },
+  {
+   "id": "check-hook-frame",
+   "kind": "check",
+   "name": "Frame 0",
+   "job": "The first frame is a finished picture that states the claim with the sound off"
+  },
+  {
+   "id": "check-stills",
+   "kind": "check",
+   "name": "Stills sheet",
+   "job": "One still per caption, pop-in, scoreboard and the end card, read for overlaps and wrong numbers",
+   "run": "DUR=<s> node tools/shoot.mjs <page> <dir> opaque t1,t2,..."
+  },
+  {
+   "id": "check-specs",
+   "kind": "check",
+   "name": "Specs, loudness, freezes",
+   "job": "Size, frame rate, -14 LUFS, peak, no frozen or black stretches, plus a one-frame-a-second sheet",
+   "run": "python3 tools/check.py <film.mp4>",
+   "path": "tools/check.py"
+  },
+  {
+   "id": "check-transcript",
+   "kind": "check",
+   "name": "Transcript against script",
+   "job": "The film's audio is transcribed and compared with the script; garbled names are flagged for a listen"
+  },
+  {
+   "id": "check-watched",
+   "kind": "check",
+   "name": "A person watches it",
+   "job": "Nothing is called done until a person has watched and listened; the agent says plainly that it has not",
+   "tags": [
+    "hitl"
+   ]
+  },
+  {
+   "id": "look-dark-stage-scoreboard",
+   "kind": "look",
+   "name": "Dark stage with scoreboards",
+   "job": "One dark 3D room from the subject's world; numbers are counted stacks and hanging dot-matrix boards; one moving camera",
+   "effort": "high",
+   "status": "built",
+   "fits": [
+    "data reel",
+    "news reel",
+    "explainer"
+   ],
+   "path": "examples/cultfit-ipo/scene.js",
+   "starter": "templates/starter-3d",
+   "family": "data",
+   "medium": "reel"
+  },
+  {
+   "id": "look-poster-title",
+   "kind": "look",
+   "name": "Poster title card",
+   "job": "Condensed black capitals, key word on a tilted accent block, one small context line",
+   "effort": "low",
+   "status": "proven",
+   "path": "templates/starter-3d/index.html",
+   "family": "motion-graphics",
+   "medium": "reel"
+  },
+  {
+   "id": "look-backed-captions",
+   "kind": "look",
+   "name": "Two-word backed captions",
+   "job": "White bold captions on a dark rounded backing, two words at a time, the key number coloured",
+   "effort": "low",
+   "status": "built",
+   "path": "templates/starter-3d/overlay.js",
+   "family": "motion-graphics",
+   "medium": "reel"
+  },
+  {
+   "id": "look-toy-sprites",
+   "kind": "look",
+   "name": "Glossy toy pop-ups",
+   "job": "Small glossy 3D objects that pop in on the noun that names them",
+   "effort": "low",
+   "status": "built",
+   "path": "library/sprites",
+   "never": [
+    "Numbered chrome numerals as point markers (rejected twice)"
+   ],
+   "family": "motion-graphics",
+   "medium": "reel"
+  },
+  {
+   "id": "look-moving-axis-chart",
+   "kind": "look",
+   "name": "Moving-axis chart",
+   "job": "One chart whose scale stretches and then changes meaning, instead of three charts",
+   "effort": "medium",
+   "status": "built",
+   "path": "templates/chart/index.html",
+   "family": "data",
+   "medium": "reel"
+  },
+  {
+   "id": "look-title-pill",
+   "kind": "look",
+   "name": "White title pill",
+   "job": "Title in a white rounded pill over the scene",
+   "effort": "low",
+   "status": "rejected",
+   "never": [
+    "Rejected as a title format; use look-poster-title"
+   ],
+   "family": "motion-graphics",
+   "medium": "reel"
+  },
+  {
+   "id": "look-3d-mechanism",
+   "kind": "look",
+   "name": "3D mechanism world",
+   "job": "One plain 3D world where each beat adds a part that fixes one problem; x-ray ghosts, cutaways, numbers as labels in the scene",
+   "effort": "high",
+   "status": "to build",
+   "family": "3d-render",
+   "medium": "reel"
+  },
+  {
+   "id": "look-pixel-3d",
+   "kind": "look",
+   "name": "Pixel 3D explainer",
+   "job": "A 3D scene with a pixelation and limited-palette pass, sign-plate titles and a live readout; no voice",
+   "effort": "high",
+   "status": "to build",
+   "family": "3d-render",
+   "medium": "reel"
+  },
+  {
+   "id": "look-line-stage",
+   "kind": "look",
+   "name": "Line stage",
+   "job": "A near-black stage with a soft teal glow: thin off-white line icons that draw themselves, one big serif keyword, small spaced labels, line charts and framed pictures, one gold accent a scene",
+   "effort": "low",
+   "status": "built",
+   "fits": [
+    "explainer",
+    "personal brand",
+    "founder talk",
+    "news reel"
+   ],
+   "path": "templates/line-stage/index.html",
+   "starter": "templates/line-stage",
+   "never": [
+    "More than one gold thing in a scene",
+    "A serif keyword in every scene: about one scene in three",
+    "A whole sentence on the stage: captions carry the words"
+   ],
+   "family": "motion-graphics",
+   "medium": "reel"
+  },
+  {
+   "id": "look-lit-word-captions",
+   "kind": "look",
+   "name": "Lit-word captions",
+   "job": "One line of two to four words; each word lights up as it is said; the key word is underlined; a faint dark backing",
+   "effort": "low",
+   "status": "built",
+   "path": "templates/line-stage/index.html",
+   "family": "motion-graphics",
+   "medium": "reel"
+  },
+  {
+   "id": "grammar-object-pop",
+   "kind": "grammar",
+   "name": "Object-pop creator explainer",
+   "job": "Claim and title in the first second, an object per noun, two-word captions, almost no cuts",
+   "measured": {
+    "voice_wpm": 212,
+    "cuts_in_30s": 2,
+    "loudness_lufs": -14.1
+   },
+   "copy": [
+    "Hook claim with a title card on frame 0",
+    "A cut-out object pops on each noun",
+    "Two-word captions on the word",
+    "Constant small motion"
+   ],
+   "reject": [
+    "Its numbered rule markers",
+    "Its white title pill",
+    "Its speaking pace: 212 wpm read as too fast here; use 150 to 170"
+   ],
+   "status": "proven",
+   "family": "talking-head",
+   "fits": [
+    "explainer",
+    "creator explainer",
+    "news reel"
+   ],
+   "medium": "reel"
+  },
+  {
+   "id": "grammar-3d-mechanism",
+   "kind": "grammar",
+   "name": "3D mechanism shorts",
+   "job": "One mechanism shown, not told: build-up, evolution or you-are-there, in one world with one camera",
+   "copy": [
+    "Each new part fixes one problem",
+    "X-ray ghost with the key part solid",
+    "Size against something everyone knows",
+    "Numbers as labels inside the scene",
+    "A small human for scale",
+    "End on the finished thing"
+   ],
+   "measured": {
+    "length_s": "39 to 74"
+   },
+   "status": "studied",
+   "family": "3d-render",
+   "fits": [
+    "explainer",
+    "mechanism",
+    "how it works",
+    "engineering",
+    "science"
+   ],
+   "medium": "reel"
+  },
+  {
+   "id": "grammar-slowmo-ladder",
+   "kind": "grammar",
+   "name": "Slow-motion ladder (silent)",
+   "job": "Music only: real speed, slam to very slow, then step back up, one numbered question per step, a live readout that never stops",
+   "copy": [
+    "Frame 1 is a question plus one startling number",
+    "A persistent readout across the top",
+    "Numbered question chapters of 3 to 5 s with a one-line answer",
+    "Callout labels with leader lines",
+    "Loop back to the title"
+   ],
+   "measured": {
+    "length_s": "28 to 34",
+    "cuts": "1 to 2",
+    "loudness_lufs": -14.0
+   },
+   "status": "studied",
+   "family": "3d-render",
+   "fits": [
+    "mechanism",
+    "how it works",
+    "engineering",
+    "silent reel"
+   ],
+   "medium": "reel"
+  },
+  {
+   "id": "grammar-speaker-below-stage",
+   "kind": "grammar",
+   "name": "Speaker below an illustrated stage",
+   "job": "A person talks to camera in the bottom of the frame for the whole film while a line-art stage above them turns each sentence into a picture",
+   "measured": {
+    "length_s": 58,
+    "speaker_share_of_frame": "bottom 40%",
+    "stage_share_of_frame": "top 55%",
+    "stage_change_every_s": "2 to 3",
+    "caption_words_per_line": "2 to 4",
+    "caption_height": "57% from the top",
+    "serif_keywords_in_film": 4
+   },
+   "copy": [
+    "The speaker never leaves the frame; only the stage changes",
+    "The speaker is on a plain dark background that matches the stage, so there is no visible edge",
+    "One picture per sentence, built from line icons, a photo in a frame, a chart or one big word",
+    "Captions sit on the seam between the stage and the speaker",
+    "A full-frame end card with the ask"
+   ],
+   "reject": [
+    "Its wording, footage, pictures and name",
+    "Speaker footage shot in a bright room: it shows as a hard box under the stage"
+   ],
+   "status": "studied",
+   "family": "talking-head",
+   "fits": [
+    "explainer",
+    "on-camera",
+    "teaching"
+   ],
+   "medium": "reel"
+  },
+  {
+   "id": "grammar-narrator-pop-in",
+   "kind": "grammar",
+   "name": "Narrated explainer with the speaker popping in",
+   "job": "The voice runs over illustrated scenes; the speaker fills the frame only for the hook, one or two turns and the ask",
+   "copy": [
+    "Speaker on screen for 20 to 40% of the words, in runs of 2 to 4 seconds",
+    "Hook and ask are on camera; everything between is a picture unless the line is an opinion",
+    "The speaker's background is the stage colour, so cutting to them does not flash"
+   ],
+   "reject": [
+    "Face runs over 4 seconds in the middle of the film"
+   ],
+   "status": "built",
+   "source": "The owner's brief for narration-led personal-brand films, December 2026; not measured from a reference",
+   "family": "voice-over-explainer",
+   "fits": [
+    "explainer",
+    "story"
+   ],
+   "medium": "reel"
+  },
+  {
+   "id": "tool-shoot",
+   "kind": "capability",
+   "name": "shoot.mjs",
+   "job": "Captures any film page frame by frame, or a list of stills",
+   "path": "tools/shoot.mjs",
+   "run": "DUR=<s> node tools/shoot.mjs <page.html> <out_dir> [opaque|alpha] [t1,t2]"
+  },
+  {
+   "id": "tool-render",
+   "kind": "capability",
+   "name": "render.sh",
+   "job": "Captures all frames across three browsers and encodes the film with its sound",
+   "path": "tools/render.sh",
+   "run": "tools/render.sh <page.html> <seconds> <mix.wav> <out.mp4>"
+  },
+  {
+   "id": "tool-mix",
+   "kind": "capability",
+   "name": "mix.py",
+   "job": "Places per-line voice files with gaps, ducks a music bed under them, masters to -14 LUFS, writes timings",
+   "path": "tools/mix.py",
+   "run": "python3 tools/mix.py <lines_dir> <out_dir> --bed <music> --gaps a,b,c"
+  },
+  {
+   "id": "tool-words",
+   "kind": "capability",
+   "name": "words.py",
+   "job": "Turns a word-timed transcript into a first draft of the caption list",
+   "path": "tools/words.py",
+   "run": "python3 tools/words.py <whisper.json>"
+  },
+  {
+   "id": "tool-check",
+   "kind": "capability",
+   "name": "check.py",
+   "job": "Measures a film against the specs and writes a contact sheet",
+   "path": "tools/check.py",
+   "run": "python3 tools/check.py <film.mp4>"
+  },
+  {
+   "id": "tool-grab",
+   "kind": "capability",
+   "name": "grab.mjs",
+   "job": "Saves transparent sprites from a sprite page",
+   "path": "tools/grab.mjs",
+   "run": "node tools/grab.mjs <sprites.html> <out_dir>"
+  },
+  {
+   "id": "tool-voice-scratch",
+   "kind": "capability",
+   "name": "voice_say.py (scratch voice)",
+   "job": "Free offline timing voice on macOS; shows the one-file-per-line contract; never ship it",
+   "path": "tools/voice_say.py",
+   "run": "python3 tools/voice_say.py <script.txt> <lines_dir>",
+   "never": [
+    "Using it in a finished film"
+   ]
+  },
+  {
+   "id": "tool-teardown",
+   "kind": "capability",
+   "name": "teardown.py",
+   "job": "Measures reference videos: cuts, shot lengths, loudness, pitch, transcript, contact sheets",
+   "path": ".claude/skills/reel-teardown/scripts/teardown.py",
+   "run": "python3 .claude/skills/reel-teardown/scripts/teardown.py <videos_dir> <out_dir>",
+   "gates": [
+    "download"
+   ]
+  },
+  {
+   "id": "slot-voice",
+   "kind": "capability",
+   "name": "Any voice tool",
+   "job": "A hosted or local text-to-speech tool, or a recorded person; must write one audio file per script line",
+   "gates": [
+    "paid"
+   ],
+   "contract": "films/<name>/audio/lines/01.wav, 02.wav, ..."
+  },
+  {
+   "id": "slot-transcribe",
+   "kind": "capability",
+   "name": "Any word-timing transcriber",
+   "job": "Whisper or similar with word timestamps, run on vo.wav",
+   "contract": "{\"segments\":[{\"words\":[{\"word\",\"start\",\"end\"}]}]}"
+  },
+  {
+   "id": "slot-music",
+   "kind": "capability",
+   "name": "Any music source",
+   "job": "A licensed, generated or commissioned instrumental bed; record its licence",
+   "gates": [
+    "paid",
+    "licence"
+   ]
+  },
+  {
+   "id": "slot-image",
+   "kind": "capability",
+   "name": "Any image tool",
+   "job": "An image generator, icon set or 3D app for sprites; must give a square transparent PNG of one object",
+   "gates": [
+    "paid",
+    "licence"
+   ],
+   "contract": "library/sprites/<name>.png, 640 x 640, transparent",
+   "never": [
+    "Logos, people, badges, real documents"
+   ]
+  },
+  {
+   "id": "tpl-starter-3d",
+   "kind": "capability",
+   "name": "Starter 3D reel",
+   "job": "A working film to copy: stage, stations with counted stacks and scoreboards, moving camera, full edit layer driven by beats.js",
+   "path": "templates/starter-3d",
+   "status": "built"
+  },
+  {
+   "id": "tpl-chart",
+   "kind": "capability",
+   "name": "Chart beat",
+   "job": "An 8 s moving-axis chart page",
+   "path": "templates/chart/index.html",
+   "status": "built"
+  },
+  {
+   "id": "tpl-sprite-maker",
+   "kind": "capability",
+   "name": "Sprite maker",
+   "job": "Three.js page that renders the pop-up objects with one shared studio light",
+   "path": "templates/sprite-maker/sprites.html",
+   "status": "built"
+  },
+  {
+   "id": "lib-sprites",
+   "kind": "capability",
+   "name": "Sprite library",
+   "job": "Ten ready pop-up objects: bars, bell, cal, city, coins, down, pin, shop, tag, up",
+   "path": "library/sprites"
+  },
+  {
+   "id": "lib-three",
+   "kind": "capability",
+   "name": "Three.js r182 (vendored)",
+   "job": "The 3D engine and its add-ons, loaded by import map with no build step",
+   "path": "vendor",
+   "gates": [
+    "licence"
+   ],
+   "licence": "MIT; keep vendor/LICENSE with it"
+  },
+  {
+   "id": "ex-cultfit-ipo",
+   "kind": "capability",
+   "name": "Example: Cult.fit IPO reel",
+   "job": "A finished 36.9 s film made with this kit: gym-floor world, poster title, captions, pop-ups, voice and bed",
+   "path": "examples/cultfit-ipo",
+   "status": "built"
+  },
+  {
+   "id": "skill-reel-director",
+   "kind": "capability",
+   "name": "reel-director",
+   "job": "Runs the whole path and calls the other skills",
+   "path": ".claude/skills/reel-director/SKILL.md"
+  },
+  {
+   "id": "skill-reel-brief-script",
+   "kind": "capability",
+   "name": "reel-brief-script",
+   "job": "Brief, facts, hook and a script a voice tool says correctly",
+   "path": ".claude/skills/reel-brief-script/SKILL.md"
+  },
+  {
+   "id": "skill-reel-voice",
+   "kind": "capability",
+   "name": "reel-voice",
+   "job": "Auditions, per-line generation with any tool, word timings",
+   "path": ".claude/skills/reel-voice/SKILL.md"
+  },
+  {
+   "id": "skill-reel-sound",
+   "kind": "capability",
+   "name": "reel-sound",
+   "job": "Mix, bed, loudness",
+   "path": ".claude/skills/reel-sound/SKILL.md"
+  },
+  {
+   "id": "skill-reel-3d-scene",
+   "kind": "capability",
+   "name": "reel-3d-scene",
+   "job": "The Three.js world and its timing contract",
+   "path": ".claude/skills/reel-3d-scene/SKILL.md"
+  },
+  {
+   "id": "skill-reel-edit-overlay",
+   "kind": "capability",
+   "name": "reel-edit-overlay",
+   "job": "Title card, captions, pop-ups, end card",
+   "path": ".claude/skills/reel-edit-overlay/SKILL.md"
+  },
+  {
+   "id": "skill-reel-sprites",
+   "kind": "capability",
+   "name": "reel-sprites",
+   "job": "Making or sourcing pop-up objects",
+   "path": ".claude/skills/reel-sprites/SKILL.md"
+  },
+  {
+   "id": "skill-reel-chart",
+   "kind": "capability",
+   "name": "reel-chart",
+   "job": "The moving-axis chart beat",
+   "path": ".claude/skills/reel-chart/SKILL.md"
+  },
+  {
+   "id": "skill-reel-render-qa",
+   "kind": "capability",
+   "name": "reel-render-qa",
+   "job": "Stills, render, checks and the hand-over report",
+   "path": ".claude/skills/reel-render-qa/SKILL.md"
+  },
+  {
+   "id": "skill-reel-teardown",
+   "kind": "capability",
+   "name": "reel-teardown",
+   "job": "Studying a reference and writing its grammar",
+   "path": ".claude/skills/reel-teardown/SKILL.md"
+  },
+  {
+   "id": "skill-reel-index",
+   "kind": "capability",
+   "name": "reel-index",
+   "job": "Using and maintaining this index",
+   "path": ".claude/skills/reel-index/SKILL.md"
+  },
+  {
+   "id": "tpl-line-stage",
+   "kind": "capability",
+   "name": "Line stage starter",
+   "job": "A working film page for both layouts: scenes, icons, charts, captions and an optional speaker clip, drawn from beats.js",
+   "path": "templates/line-stage/index.html",
+   "run": "DUR=<s> node tools/shoot.mjs films/<name>/index.html stills opaque <t1,t2,...>",
+   "status": "built"
+  },
+  {
+   "id": "lib-line-icons",
+   "kind": "capability",
+   "name": "Line icons",
+   "job": "49 thin line icons on a 100 x 100 grid that draw themselves in",
+   "path": "templates/line-stage/icons.js",
+   "status": "built"
+  },
+  {
+   "id": "lib-fonts",
+   "kind": "capability",
+   "name": "Fonts",
+   "job": "Instrument Serif Italic and Montserrat SemiBold for the line stage",
+   "path": "vendor/fonts",
+   "gates": [
+    "licence"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "slot-speaker",
+   "kind": "capability",
+   "name": "Speaker footage (any source)",
+   "job": "The person on camera: a recording they made, or their own avatar made with their consent",
+   "contract": "films/<name>/speaker.webm: 9:16, VP9, plain dark background, same length as the film, lips matching vo.wav",
+   "status": "slot"
+  },
+  {
+   "id": "skill-reel-line-stage",
+   "kind": "capability",
+   "name": "reel-line-stage",
+   "job": "Build a narration-led film on the line stage, with the speaker below it or popping in",
+   "path": ".claude/skills/reel-line-stage/SKILL.md"
+  },
+  {
+   "id": "skill-code-to-video-cpp",
+   "kind": "capability",
+   "name": "code-to-video-cpp",
+   "job": "630 C++ 3D looks with source; CPU renders at any size, no Blender",
+   "path": ".claude/skills/code-to-video-cpp/SKILL.md",
+   "run": "python3 .claude/skills/code-to-video-cpp/scripts/styles.py find \"<idea>\"",
+   "gates": [
+    "licence"
+   ],
+   "licence": "MIT (petergpt and contributors); LICENSE is beside it. Its review step names one model; any independent reviewer will do"
+  },
+  {
+   "id": "skill-shader-art-coding",
+   "kind": "capability",
+   "name": "shader-art-coding",
+   "job": "GLSL shader art for WebGL2: search, examples, check, viewer",
+   "path": ".claude/skills/shader-art-coding/SKILL.md",
+   "gates": [
+    "licence"
+   ],
+   "licence": "MIT (gokayfem); LICENSE and CREDITS.md are beside it"
+  },
+  {
+   "id": "skill-find-broll",
+   "kind": "capability",
+   "name": "find-broll",
+   "job": "Sources b-roll per beat; the person picks the final clip",
+   "path": ".claude/skills/find-broll/SKILL.md",
+   "gates": [
+    "licence",
+    "download"
+   ],
+   "licence": "MIT (Louise de Sadeleer); LICENSE is beside it"
+  }
+ ]
+}

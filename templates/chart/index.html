@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chart beat</title>
+<style>
+:root { --ink: #ffffff; --mute: rgba(255,255,255,0.66); --green: #4dffa0; --red: #ff6b5c; --amber: #ffbe55;
+  --sans: -apple-system, "SF Pro Display", system-ui, "Helvetica Neue", sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #04070c; color: var(--ink); }
+body { font-family: var(--sans); position: relative; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(1200px 900px at 50% 62%, #0d1522 0%, #04070c 70%); }
+.bar { position: absolute; top: 176px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 25px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
+.bar b { font-weight: 600; color: var(--green); }
+.prog { position: absolute; top: 226px; left: 72px; right: 72px; height: 2px; background: rgba(255,255,255,0.18); }
+.prog i { display: block; height: 100%; width: 0; background: #fff; }
+.head { position: absolute; top: 278px; left: 72px; right: 72px; opacity: 0; }
+.head h2 { font-weight: 800; font-size: 92px; line-height: 1.0; letter-spacing: -0.038em; text-wrap: balance; }
+.head .sub { font-weight: 700; font-size: 46px; line-height: 1.12; letter-spacing: -0.02em; margin-top: 24px; }
+.head .num { font-weight: 800; font-size: 250px; line-height: 0.9; letter-spacing: -0.055em; color: var(--red); margin: 10px 0 0 -8px; font-variant-numeric: tabular-nums; display: inline-block; }
+.head .was { display: inline-block; font-weight: 700; font-size: 44px; letter-spacing: -0.02em; color: var(--mute); margin-left: 26px; vertical-align: 38px; }
+.green { color: var(--green); } .red { color: var(--red); } .amber { color: var(--amber); }
+#chart { position: absolute; left: 72px; top: 800px; width: 936px; height: 800px; transform-origin: 50% 100%; }
+.tick { position: absolute; left: 110px; right: 0; height: 0; border-top: 1.5px solid rgba(255,255,255,0.13); }
+.tick span { position: absolute; left: -110px; top: -18px; width: 92px; text-align: right; font-size: 27px; font-weight: 600; color: rgba(255,255,255,0.55); font-variant-numeric: tabular-nums; }
+.base { position: absolute; left: 110px; right: 0; bottom: 70px; height: 0; border-top: 2.5px solid rgba(255,255,255,0.5); }
+.unit { position: absolute; left: 110px; top: -52px; font-size: 26px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); white-space: nowrap; }
+.legend { position: absolute; right: 0; top: -56px; display: flex; gap: 26px; font-size: 27px; font-weight: 600; color: rgba(255,255,255,0.8); }
+.legend i { display: inline-block; width: 20px; height: 20px; border-radius: 5px; margin-right: 10px; vertical-align: -2px; }
+.b { position: absolute; bottom: 70px; border-radius: 12px 12px 0 0; }
+.b.loss { background: linear-gradient(180deg, #ff7f72 0%, #e24c3f 100%); box-shadow: 0 0 60px rgba(255,107,92,0.22); }
+.b.rev { background: linear-gradient(180deg, #6dffb4 0%, #25c878 100%); box-shadow: 0 0 60px rgba(77,255,160,0.18); }
+.v { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font-weight: 800; font-size: 40px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.yr { position: absolute; bottom: 8px; transform: translateX(-50%); font-size: 34px; font-weight: 700; letter-spacing: 0.06em; color: rgba(255,255,255,0.8); }
+.src { position: absolute; left: 72px; right: 72px; top: 1668px; font-size: 25px; font-weight: 500; line-height: 1.42; color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+<div class="bar"><span>Deal desk</span><b>Cult.fit IPO</b></div>
+<div class="prog"><i id="prog"></i></div>
+
+<div class="head" id="hA"><h2>Losses are <span class="red">shrinking</span></h2><div class="sub red">₹889 crore to ₹252 crore in two years</div></div>
+<div class="head" id="hB"><h2>While revenue nearly <span class="green">doubled</span></h2><div class="sub green">₹927 crore to ₹1,721 crore</div></div>
+<div class="head" id="hC"><h2>For every ₹100 it earned, it lost</h2><div><span class="num" id="num">₹96</span><span class="was" id="was">in FY24</span></div></div>
+
+<div id="chart">
+  <div class="unit" id="unitA">₹ crore</div>
+  <div class="unit" id="unitB">Net loss per ₹100 of revenue</div>
+  <div class="legend" id="legend"><span><i style="background:var(--green)"></i>Revenue</span><span><i style="background:var(--red)"></i>Net loss</span></div>
+  <div id="ticks"></div>
+  <div class="base"></div>
+  <div id="bars"></div>
+</div>
+
+<div class="src">Source: Cult.fit's draft prospectus, as reported by Indian Startup News, INDmoney and NiftyTrader, October 2026. Loss per ₹100 of revenue is our calculation.</div>
+
+<script>
+const TOTAL = 8.0;
+const D = [{ y: 'FY24', rev: 927, loss: 889 }, { y: 'FY25', rev: 1216, loss: 481 }, { y: 'FY26', rev: 1721, loss: 252 }];
+const PX0 = 110, PW = 826, BASE = 70, S = 640;          // plot left, plot width, baseline offset, pixels for a full axis
+const cl = x => Math.max(0, Math.min(1, x));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const io = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
+const fmt = n => Math.round(n).toLocaleString('en-IN');
+const $ = id => document.getElementById(id);
+const mk = (cls, parent, html) => { const e = document.createElement('div'); e.className = cls; if (html) e.innerHTML = html; parent.appendChild(e); return e; };
+
+const ticksEl = $('ticks'), barsEl = $('bars');
+const CR = [250, 500, 750, 1000, 1250, 1500, 1750, 2000].map(v => ({ v, minor: v % 500 !== 0, el: mk('tick', ticksEl, `<span>${fmt(v)}</span>`) }));
+const NR = [25, 50, 75, 100].map(v => ({ v, el: mk('tick', ticksEl, `<span>₹${v}</span>`) }));
+const G = D.map((d, i) => ({ d, i, gc: PX0 + PW * (i * 2 + 1) / 6,
+  rev: mk('b rev', barsEl), loss: mk('b loss', barsEl), vr: mk('v green', barsEl), vl: mk('v red', barsEl), yr: mk('yr', barsEl, d.y) }));
+const HL = [4.8, 5.55, 6.3];                             // when each year takes the spotlight in the last beat
+
+function head(el, t, s, e) {
+  const pin = s <= 0 ? 1 : ease(cl((t - s) / 0.35)), pout = e >= TOTAL ? 0 : cl((t - (e - 0.2)) / 0.2);
+  el.style.opacity = pin * (1 - pout);
+  el.style.transform = `translateY(${(1 - pin) * 50 - pout * 36}px)`;
+}
+
+function setTime(t) {
+  const a = io(cl((t - 1.2) / 0.9));                     // axis stretches from 1,000 to 2,000
+  const split = ease(cl((t - 1.2) / 0.6));               // loss bars step aside for revenue
+  const n = io(cl((t - 3.6) / 1.2));                     // axis changes meaning: crore to "per 100 of revenue"
+  const axisMax = lerp(1000, 2000, a);
+  head($('hA'), t, 0, 1.3); head($('hB'), t, 1.3, 3.7); head($('hC'), t, 3.7, TOTAL);
+
+  for (const k of CR) {
+    const f = k.v / axisMax, on = f <= 1.04 ? 1 : 0;
+    k.el.style.bottom = (BASE + f * S) + 'px';
+    k.el.style.opacity = on * (k.minor ? 1 - a : 1) * (1 - cl(n * 2.2));
+  }
+  for (const k of NR) { k.el.style.bottom = (BASE + k.v / 100 * S) + 'px'; k.el.style.opacity = cl(n * 2.2 - 1.2); }
+  $('unitA').style.opacity = 1 - cl(n * 2.2); $('unitB').style.opacity = cl(n * 2.2 - 1.2);
+  $('legend').style.opacity = ease(cl((t - 1.4) / 0.4)) * (1 - cl(n * 2.2));
+
+  const hl = t < HL[0] ? -1 : t < HL[1] ? 0 : t < HL[2] ? 1 : 2;
+  for (const g of G) {
+    const { d, i, gc } = g;
+    const grow = ease(cl((t - 1.45 - i * 0.2) / 0.55));
+    const pulse = t < 1.2 ? 1 + 0.06 * Math.sin(cl((t - 0.15 - i * 0.25) / 0.3) * Math.PI) : 1;
+    const lossH = lerp(d.loss / axisMax, d.loss / d.rev, n) * S;
+    const revH = lerp(d.rev / axisMax, 1, n) * S * grow;
+    const lw = lerp(190, 124, split), lx = gc + lerp(0, 70, split), rx = gc - 70;
+    const dim = hl < 0 ? 1 : lerp(1, i === hl ? 1 : 0.34, ease(cl((t - HL[hl]) / 0.25)));
+    g.loss.style.cssText = `left:${lx - lw / 2}px;width:${lw}px;height:${lossH}px;opacity:${dim};transform:scaleY(${pulse});transform-origin:50% 100%`;
+    g.rev.style.cssText = `left:${rx - 62}px;width:124px;height:${revH}px;opacity:${(grow > 0 ? 1 : 0) * dim * lerp(1, 0.5, n)}`;
+    g.vl.textContent = n < 0.5 ? `₹${fmt(d.loss)}${split < 0.5 ? ' Cr' : ''}` : `₹${Math.round(d.loss / d.rev * 100)}`;
+    g.vl.style.cssText = `left:${lx}px;top:${800 - BASE - lossH - 12}px;opacity:${Math.abs(2 * n - 1) * dim};font-size:${lerp(40, 34, split) + 14 * n}px`;
+    g.vr.textContent = n < 0.5 ? `₹${fmt(d.rev)}` : '₹100';
+    g.vr.style.cssText = `left:${rx}px;top:${800 - BASE - revH - 12}px;opacity:${cl((grow - 0.6) / 0.4) * Math.abs(2 * n - 1) * dim * lerp(1, 0.75, n)};font-size:34px`;
+    g.yr.style.left = gc + 'px'; g.yr.style.opacity = dim < 1 ? Math.max(dim, 0.5) : 1;
+  }
+
+  const vals = D.map(d => d.loss / d.rev * 100);
+  let num = vals[0];
+  if (hl >= 1) num = lerp(vals[hl - 1], vals[hl], ease(cl((t - HL[hl]) / 0.4)));
+  $('num').textContent = '₹' + Math.round(num);
+  $('num').style.opacity = ease(cl((t - 4.7) / 0.3));
+  $('num').style.transform = `scale(${1 + 0.07 * Math.sin(cl((t - (hl < 0 ? 99 : HL[hl])) / 0.3) * Math.PI)})`;
+  $('num').style.transformOrigin = '0 100%';
+  $('was').textContent = hl < 0 ? '' : 'in ' + D[hl].y; $('was').style.opacity = ease(cl((t - 4.8) / 0.3));
+  $('chart').style.transform = `scale(${1 + 0.035 * t / TOTAL})`;
+  $('prog').style.width = (t / TOTAL * 100) + '%';
+}
+window.setTime = setTime;
+document.fonts.ready.then(() => { setTime(+(new URLSearchParams(location.search).get('t') || 0)); window.sceneReady = true; });
+</script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+[
+ {
+  "id": "recipe-3d-data-reel",
+  "kind": "recipe",
+  "name": "3D data reel (numbers as objects)",
+  "job": "30 to 40 s: a news or business story told as counted objects and scoreboards in one 3D room, with a voice, captions and pop-ups",
+  "status": "built",
+  "examples": [
+   "examples/cultfit-ipo"
+  ],
+  "slots": {
+   "look": [
+    "look-dark-stage-scoreboard",
+    "look-poster-title",
+    "look-backed-captions",
+    "look-toy-sprites",
+    "look-moving-axis-chart"
+   ],
+   "grammar": [
+    "grammar-object-pop",
+    "grammar-3d-mechanism"
+   ],
+   "engines": [
+    "tpl-starter-3d",
+    "ex-cultfit-ipo",
+    "tpl-chart",
+    "tpl-sprite-maker",
+    "lib-sprites",
+    "lib-three",
+    "tool-shoot",
+    "tool-render"
+   ],
+   "voice": [
+    "slot-voice",
+    "tool-voice-scratch",
+    "slot-transcribe"
+   ],
+   "sound": [
+    "tool-mix",
+    "slot-music"
+   ],
+   "script": [
+    "skill-reel-brief-script"
+   ],
+   "checks": [
+    "check-brief",
+    "check-facts",
+    "check-voice-heard",
+    "check-hook-frame",
+    "check-stills",
+    "check-specs",
+    "check-transcript",
+    "check-watched"
+   ]
+  },
+  "steps": [
+   "Brief (four lines) and wait for yes",
+   "Facts sheet from sources read now; script with numbers spelled as words, one line per beat",
+   "Audition three to five voices on the hook line; the person picks; generate one file per line",
+   "tools/mix.py: gaps, bed, master; copy total into FILM.end",
+   "Transcribe vo.wav for word times",
+   "Copy templates/starter-3d; set beats.js from timings; rebuild the stations as objects from the subject's world",
+   "Captions from tools/words.py, fixed by hand; pop-ups on nouns; end card with sources",
+   "Stills at every caption and pop-in; fix overlaps",
+   "tools/render.sh, then tools/check.py",
+   "Hand over with what was not checked; log the verdict"
+  ],
+  "gates": [
+   "paid"
+  ],
+  "checks": [
+   "check-brief",
+   "check-facts",
+   "check-voice-heard",
+   "check-hook-frame",
+   "check-stills",
+   "check-specs",
+   "check-transcript",
+   "check-watched"
+  ]
+ },
+ {
+  "id": "recipe-brand-explainer",
+  "kind": "recipe",
+  "name": "Brand explainer or launch film",
+  "job": "25 to 40 s for a service provider or product: the customer's problem as the hook, the brand as the guide, one clear ask",
+  "status": "built",
+  "examples": [],
+  "slots": {
+   "look": [
+    "look-dark-stage-scoreboard",
+    "look-poster-title",
+    "look-backed-captions",
+    "look-toy-sprites"
+   ],
+   "grammar": [
+    "grammar-object-pop"
+   ],
+   "engines": [
+    "tpl-starter-3d",
+    "lib-sprites",
+    "lib-three",
+    "skill-find-broll",
+    "tool-shoot",
+    "tool-render"
+   ],
+   "voice": [
+    "slot-voice",
+    "tool-voice-scratch",
+    "slot-transcribe"
+   ],
+   "sound": [
+    "tool-mix",
+    "slot-music"
+   ],
+   "script": [
+    "skill-reel-brief-script"
+   ],
+   "checks": [
+    "check-brief",
+    "check-facts",
+    "check-voice-heard",
+    "check-hook-frame",
+    "check-stills",
+    "check-specs",
+    "check-transcript",
+    "check-watched"
+   ]
+  },
+  "steps": [
+   "Brief with the fifth line: what the brand gets",
+   "Apply rules-brand-story: big-fact hook checked live, customer as hero, start and end feeling named",
+   "Script, voice, mix as in the data reel",
+   "World: the customer's place, not the brand's office; the brand's colours and real logo file only if supplied",
+   "Last beat is the ask",
+   "Stills, render, check, hand over, log"
+  ],
+  "gates": [
+   "paid"
+  ],
+  "checks": [
+   "check-brief",
+   "check-facts",
+   "check-voice-heard",
+   "check-hook-frame",
+   "check-stills",
+   "check-specs",
+   "check-transcript",
+   "check-watched"
+  ]
+ },
+ {
+  "id": "recipe-chart-beat",
+  "kind": "recipe",
+  "name": "Chart beat",
+  "job": "8 s: one comparison shown as a chart whose axis stretches and then changes meaning; stands alone or sits inside a reel",
+  "status": "built",
+  "examples": [
+   "templates/chart"
+  ],
+  "slots": {
+   "look": [
+    "look-moving-axis-chart"
+   ],
+   "grammar": [],
+   "engines": [
+    "tpl-chart",
+    "tool-shoot",
+    "tool-render"
+   ],
+   "voice": [
+    "slot-voice"
+   ],
+   "sound": [
+    "tool-mix",
+    "slot-music"
+   ],
+   "script": [
+    "skill-reel-brief-script"
+   ],
+   "checks": [
+    "check-facts",
+    "check-stills",
+    "check-specs",
+    "check-watched"
+   ]
+  },
+  "steps": [
+   "Put the series in D; label any computed ratio as your calculation",
+   "Write three headlines, one claim each",
+   "Set the step times to the voice",
+   "Stills at each step, then render"
+  ],
+  "gates": [],
+  "checks": [
+   "check-facts",
+   "check-stills",
+   "check-specs",
+   "check-watched"
+  ]
+ },
+ {
+  "id": "recipe-mechanism-short",
+  "kind": "recipe",
+  "name": "3D mechanism short",
+  "job": "40 to 70 s: how one thing works, built up part by part in one world",
+  "status": "to build",
+  "examples": [],
+  "slots": {
+   "look": [
+    "look-3d-mechanism",
+    "look-backed-captions"
+   ],
+   "grammar": [
+    "grammar-3d-mechanism"
+   ],
+   "engines": [
+    "tpl-starter-3d",
+    "lib-three",
+    "skill-code-to-video-cpp",
+    "skill-shader-art-coding",
+    "tool-shoot",
+    "tool-render"
+   ],
+   "voice": [
+    "slot-voice",
+    "slot-transcribe"
+   ],
+   "sound": [
+    "tool-mix",
+    "slot-music"
+   ],
+   "script": [
+    "skill-reel-brief-script"
+   ],
+   "checks": [
+    "check-brief",
+    "check-facts",
+    "check-voice-heard",
+    "check-hook-frame",
+    "check-stills",
+    "check-specs",
+    "check-transcript",
+    "check-watched"
+   ]
+  },
+  "steps": [
+   "Pick the story shape: build-up, evolution or you-are-there",
+   "One part per beat, each fixing one problem",
+   "Model parts from simple shapes; ghost the shell, keep the key part solid",
+   "End on the finished thing"
+  ],
+  "gates": [
+   "paid"
+  ],
+  "checks": [
+   "check-brief",
+   "check-facts",
+   "check-voice-heard",
+   "check-hook-frame",
+   "check-stills",
+   "check-specs",
+   "check-transcript",
+   "check-watched"
+  ]
+ },
+ {
+  "id": "recipe-silent-ladder",
+  "kind": "recipe",
+  "name": "Silent slow-motion explainer",
+  "job": "28 to 34 s, music only: a mechanism at real speed, slammed to slow motion and stepped back up, one question per step",
+  "status": "to build",
+  "examples": [],
+  "slots": {
+   "look": [
+    "look-pixel-3d"
+   ],
+   "grammar": [
+    "grammar-slowmo-ladder"
+   ],
+   "engines": [
+    "tpl-starter-3d",
+    "lib-three",
+    "tool-shoot",
+    "tool-render"
+   ],
+   "voice": [],
+   "sound": [
+    "slot-music",
+    "tool-mix"
+   ],
+   "script": [
+    "skill-reel-brief-script"
+   ],
+   "checks": [
+    "check-brief",
+    "check-facts",
+    "check-hook-frame",
+    "check-stills",
+    "check-specs",
+    "check-watched"
+   ]
+  },
+  "steps": [
+   "Title question plus one startling number on frame 1",
+   "A readout that changes every frame",
+   "Numbered question chapters of 3 to 5 s",
+   "Loop the last second back to the title",
+   "Cut to a beat grid; no voice cost"
+  ],
+  "gates": [
+   "licence"
+  ],
+  "checks": [
+   "check-brief",
+   "check-facts",
+   "check-hook-frame",
+   "check-stills",
+   "check-specs",
+   "check-watched"
+  ]
+ },
+ {
+  "id": "recipe-on-camera-stage",
+  "kind": "recipe",
+  "name": "On camera with a stage above",
+  "job": "30 to 60 s: a person talks to camera in the bottom of the frame for the whole film while line-art scenes above them picture each sentence",
+  "status": "built",
+  "examples": [
+   "templates/line-stage"
+  ],
+  "slots": {
+   "look": [
+    "look-line-stage",
+    "look-lit-word-captions"
+   ],
+   "grammar": [
+    "grammar-speaker-below-stage"
+   ],
+   "engines": [
+    "tpl-line-stage",
+    "lib-line-icons",
+    "lib-fonts",
+    "slot-speaker",
+    "slot-image",
+    "tool-shoot",
+    "tool-render"
+   ],
+   "voice": [
+    "slot-voice",
+    "tool-voice-scratch",
+    "slot-transcribe"
+   ],
+   "sound": [
+    "tool-mix",
+    "slot-music"
+   ],
+   "script": [
+    "skill-reel-brief-script",
+    "skill-reel-line-stage"
+   ],
+   "checks": [
+    "check-brief",
+    "check-facts",
+    "check-voice-heard",
+    "check-hook-frame",
+    "check-stills",
+    "check-specs",
+    "check-transcript",
+    "check-watched"
+   ]
+  },
+  "steps": [
+   "Brief (four lines) and wait for yes",
+   "Facts sheet; script in the person's own voice, one idea per sentence",
+   "The voice is the person's: their recording, or lines generated in a voice they own; mix and master",
+   "Speaker footage for the whole film on a plain dark background, as speaker.webm",
+   "Transcribe for word times",
+   "Copy templates/line-stage; layout 'split'; one scene per sentence in beats.js, each element on its word",
+   "Captions as lines of two to four words with the key word marked",
+   "Stills at every scene start and every element's arrival; fix overlaps and empty stages",
+   "tools/render.sh, then tools/check.py",
+   "Hand over with what was not checked; log the verdict"
+  ],
+  "gates": [
+   "paid"
+  ],
+  "checks": [
+   "check-brief",
+   "check-facts",
+   "check-voice-heard",
+   "check-hook-frame",
+   "check-stills",
+   "check-specs",
+   "check-transcript",
+   "check-watched"
+  ]
+ },
+ {
+  "id": "recipe-narrated-line-explainer",
+  "kind": "recipe",
+  "name": "Narrated explainer, speaker pops in",
+  "job": "30 to 60 s: the voice runs over line-art scenes; the speaker fills the frame for the hook, a turn or two and the ask",
+  "status": "built",
+  "examples": [
+   "templates/line-stage"
+  ],
+  "slots": {
+   "look": [
+    "look-line-stage",
+    "look-lit-word-captions"
+   ],
+   "grammar": [
+    "grammar-narrator-pop-in"
+   ],
+   "engines": [
+    "tpl-line-stage",
+    "lib-line-icons",
+    "lib-fonts",
+    "slot-speaker",
+    "slot-image",
+    "tool-shoot",
+    "tool-render"
+   ],
+   "voice": [
+    "slot-voice",
+    "tool-voice-scratch",
+    "slot-transcribe"
+   ],
+   "sound": [
+    "tool-mix",
+    "slot-music"
+   ],
+   "script": [
+    "skill-reel-brief-script",
+    "skill-reel-line-stage"
+   ],
+   "checks": [
+    "check-brief",
+    "check-facts",
+    "check-voice-heard",
+    "check-hook-frame",
+    "check-stills",
+    "check-specs",
+    "check-transcript",
+    "check-watched"
+   ]
+  },
+  "steps": [
+   "Brief (four lines) and wait for yes",
+   "Facts sheet; script with the on-camera lines marked: the hook, one or two turns, the ask",
+   "Voice auditions or the person's own voice; mix and master",
+   "Speaker footage for the on-camera lines, placed at their times in a film-length speaker.webm",
+   "Transcribe for word times",
+   "Copy templates/line-stage; layout 'full'; face: true on the on-camera scenes; one scene per sentence between them",
+   "Captions as lines of two to four words with the key word marked",
+   "Stills at every scene start and every element's arrival",
+   "tools/render.sh, then tools/check.py",
+   "Hand over with what was not checked; log the verdict"
+  ],
+  "gates": [
+   "paid"
+  ],
+  "checks": [
+   "check-brief",
+   "check-facts",
+   "check-voice-heard",
+   "check-hook-frame",
+   "check-stills",
+   "check-specs",
+   "check-transcript",
+   "check-watched"
+  ]
+ }
+]

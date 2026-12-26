@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/jsm/"}}</script>
+<style>body{margin:0;background:#223}</style></head><body><canvas id="c" width="640" height="640"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { FontLoader } from '../../vendor/text/FontLoader.js';
+import { TextGeometry } from '../../vendor/text/TextGeometry.js';
+const S = 640, canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(S, S, false); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.95;
+// studio sky for reflections: blue top, white band, dark floor, plus a few bright panels
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide,
+  vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `varying vec3 p; void main(){ float y = p.y; vec3 top = vec3(0.10,0.28,0.95), mid = vec3(1.25), low = vec3(0.16,0.24,0.62);
+    vec3 c = y > 0. ? mix(mid, top, smoothstep(0.02, 0.75, y)) : mix(mid, low, smoothstep(0.0, 0.22, -y));
+    c += vec3(2.2) * smoothstep(0.93, 0.99, dot(p, normalize(vec3(-0.5, 0.55, 0.65))));
+    c += vec3(1.6, 1.7, 2.2) * smoothstep(0.95, 0.99, dot(p, normalize(vec3(0.75, 0.2, 0.3))));
+    c = mix(c, vec3(0.02,0.03,0.10), smoothstep(0.12,0.10,abs(p.y-0.38)) * smoothstep(0.5,0.9,sin(p.x*9.)*0.5+0.5) * 0.7);
+    gl_FragColor = vec4(c, 1.); }` })));
+const env = new THREE.PMREMGenerator(renderer).fromScene(envScene, 0.02).texture;
+const scene = new THREE.Scene(); scene.environment = env;
+const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 5, 6); scene.add(key);
+const chrome = new THREE.MeshPhysicalMaterial({ color: 0xdde6ff, metalness: 1, roughness: 0.06, envMapIntensity: 1.25 });
+const P = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.45, ...o });
+const gold = new THREE.MeshPhysicalMaterial({ color: 0xffb21f, metalness: 0.3, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 0.7, emissive: 0x6a3a00, emissiveIntensity: 0.35 });
+const font = new FontLoader().parse(await (await fetch('../../vendor/text/helvetiker_bold.typeface.json')).json());
+const text = (s, mat, o = {}) => { const g = new TextGeometry(s, { font, size: 1, depth: 0.34, curveSegments: 14, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.12, bevelSegments: 16, ...o }); g.center(); return new THREE.Mesh(g, mat); };
+const ext = (pts, mat, depth = 0.3, bevel = 0.07) => { const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(...p))); const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 6, curveSegments: 16 }); g.center(); return new THREE.Mesh(g, mat); };
+const rr = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w/2+r, -h/2); s.lineTo(w/2-r, -h/2); s.quadraticCurveTo(w/2, -h/2, w/2, -h/2+r); s.lineTo(w/2, h/2-r); s.quadraticCurveTo(w/2, h/2, w/2-r, h/2); s.lineTo(-w/2+r, h/2); s.quadraticCurveTo(-w/2, h/2, -w/2, h/2-r); s.lineTo(-w/2, -h/2+r); s.quadraticCurveTo(-w/2, -h/2, -w/2+r, -h/2); return s; };
+const slab = (w, h, d, r, mat) => { const g = new THREE.ExtrudeGeometry(rr(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4 }); g.center(); return new THREE.Mesh(g, mat); };
+const G = (...c) => { const g = new THREE.Group(); c.forEach(x => g.add(x)); return g; };
+const at = (m, x, y, z = 0, rx = 0, ry = 0, rz = 0, s = 1) => { m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.multiplyScalar(s); return m; };
+const cyl = (r, h, mat, seg = 48) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mat);
+const box = (w, h, d, mat) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+
+const plate = (n, col) => { const pr = [[0,0.13],[0.24,0.13],[0.27,0.17],[0.86,0.17],[0.97,0.12],[1.0,0.06],[1.0,-0.06],[0.97,-0.12],[0.86,-0.17],[0.27,-0.17],[0.24,-0.13],[0,-0.13]].map(p => new THREE.Vector2(...p));
+  const rub = new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3, envMapIntensity: 0.5 });
+  const disc = new THREE.Mesh(new THREE.LatheGeometry(pr, 96), rub); disc.rotation.x = Math.PI / 2;
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0xe8ecf2, metalness: 1, roughness: 0.18 });
+  const ringOut = at(new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.022, 12, 96), new THREE.MeshBasicMaterial({ color: 0xffffff })), 0, 0, 0.165);
+  const num = at(text(n, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, envMapIntensity: 0.15, emissive: 0xffffff, emissiveIntensity: 0.25 }), { size: 0.95, depth: 0.06, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 4 }), 0, 0, 0.22);
+  const hub = at(new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.05, 16, 48), steel), 0, 0, -0.14);
+  return G(disc, ringOut, num); };
+const arrow = [[-0.28,-0.8],[0.28,-0.8],[0.28,0.05],[0.68,0.05],[0,0.85],[-0.68,0.05],[-0.28,0.05]];
+const ITEMS = {
+  bell: () => { const pts = [[0,0.75],[0.12,0.74],[0.3,0.6],[0.42,0.25],[0.5,-0.25],[0.62,-0.5],[0.78,-0.62],[0.8,-0.7],[0,-0.7]].map(p => new THREE.Vector2(...p));
+    return at(G(new THREE.Mesh(new THREE.LatheGeometry(pts, 64), gold), at(new THREE.Mesh(new THREE.SphereGeometry(0.17, 32, 24), gold), 0, -0.78), at(new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.045, 16, 32), gold), 0, 0.86)), 0, 0, 0, 0.15, 0, -0.28, 1.05); },
+  coins: () => { const g = new THREE.Group(); for (let i = 0; i < 6; i++) g.add(at(cyl(0.62, 0.15, gold, 64), Math.sin(i * 2.1) * 0.06, -0.55 + i * 0.185, Math.cos(i * 1.3) * 0.05)); 
+    g.add(at(cyl(0.62, 0.15, gold, 64), 0.95, -0.3, 0.2, Math.PI / 2 - 0.25, 0, 0.5)); return at(g, -0.2, 0, 0, 0.5, 0, 0, 1.0); },
+  up: () => at(ext(arrow, P(0x22d37a)), 0, 0, 0, 0, -0.45, -0.35, 1.05),
+  down: () => at(ext(arrow, P(0xff4b3e)), 0, 0, 0, 0, -0.45, Math.PI + 0.35, 1.05),
+  bars: () => at(G(at(slab(0.42, 0.7, 0.42, 0.06, P(0xbfeedd)), -0.56, -0.5), at(slab(0.42, 1.05, 0.42, 0.06, P(0x6fe3ae)), 0, -0.325), at(slab(0.42, 1.7, 0.42, 0.06, P(0x22d37a)), 0.56, 0)), 0, 0, 0, 0.22, -0.5, 0, 1.0),
+  pin: () => { const pts = []; for (let i = 0; i <= 40; i++) { const a = -Math.PI * 0.25 + i / 40 * Math.PI * 1.5; pts.push([Math.cos(a) * 0.62, 0.3 + Math.sin(a) * 0.62]); } pts.push([0, -0.95]);
+    return at(G(ext(pts, P(0xff4b3e), 0.3, 0.08), at(cyl(0.24, 0.5, P(0xffffff)), 0, 0.38, 0, Math.PI / 2)), 0, 0, 0, 0, -0.5, 0.12, 1.0); },
+  city: () => { const g = new THREE.Group(); [[-0.6, 1.0, 0x8fb4ff], [0, 1.6, 0x4f7dff], [0.6, 1.2, 0xa9c4ff]].forEach(([x, h, c], n) => { g.add(at(slab(0.5, h, 0.5, 0.05, P(c)), x, h / 2 - 0.8));
+      for (let r = 0; r < Math.floor(h / 0.3) - 1; r++) for (const dx of [-0.11, 0.11]) g.add(at(box(0.12, 0.13, 0.05, new THREE.MeshBasicMaterial({ color: 0xfff3b0 })), x + dx, -0.6 + r * 0.3, 0.29)); }); return at(g, 0, 0, 0, 0.18, -0.45, 0, 1.0); },
+  shop: () => { const g = G(at(slab(1.5, 1.05, 0.9, 0.06, P(0xf4efe4)), 0, -0.3), at(box(0.4, 0.62, 0.05, P(0x24304a)), -0.35, -0.5, 0.5), at(box(0.5, 0.36, 0.05, new THREE.MeshPhysicalMaterial({ color: 0x9fd8ff, roughness: 0.05, metalness: 0.4 })), 0.32, -0.3, 0.5));
+    for (let i = 0; i < 6; i++) g.add(at(box(0.27, 0.07, 0.6, P(i % 2 ? 0xffffff : 0x22d37a)), -0.675 + i * 0.27, 0.3, 0.62, 0.5));
+    g.add(at(text('+', P(0x22d37a), { size: 0.7, depth: 0.14, bevelThickness: 0.05, bevelSize: 0.04 }), 0.75, 0.75, 0.2)); return at(g, -0.1, -0.1, 0, 0.2, -0.5, 0, 1.0); },
+  tag: () => { const hole = cyl(0.11, 0.5, P(0x10141c)); return at(G(ext([[-0.9,-0.45],[0.45,-0.45],[0.95,0],[0.45,0.45],[-0.9,0.45]], P(0xffbe55), 0.16, 0.06), at(hole, 0.6, 0, 0, Math.PI / 2), at(text('?', P(0x10141c), { size: 0.62, depth: 0.1, bevelThickness: 0.03, bevelSize: 0.02 }), -0.3, 0, 0.2)), 0, 0, 0, 0, -0.35, 0.3, 1.0); },
+  cal: () => at(G(slab(1.5, 1.5, 0.2, 0.14, P(0xffffff)), at(slab(1.5, 0.42, 0.22, 0.1, P(0xff4b3e)), 0, 0.56, 0.02), at(cyl(0.06, 0.34, chrome), -0.4, 0.78, 0.05), at(cyl(0.06, 0.34, chrome), 0.4, 0.78, 0.05), at(text('?', P(0x10141c), { size: 0.75, depth: 0.1, bevelThickness: 0.03, bevelSize: 0.02 }), 0, -0.2, 0.2)), 0, 0, 0, 0.1, 0.4, -0.12, 1.0),
+};
+let cur = null;
+window.grab = name => { if (cur) scene.remove(cur); cur = ITEMS[name](); scene.add(cur);
+  const b = new THREE.Box3().setFromObject(cur), c = b.getCenter(new THREE.Vector3()), r = b.getBoundingSphere(new THREE.Sphere()).radius;
+  const num = name[0] === 'n' && name.length === 2; if (num) cur.rotation.set(0.1, -0.42, 0.06);
+  cam.position.set(c.x, c.y + r * 0.25, c.z + r / Math.sin(14 * Math.PI / 180) * 1.02); cam.lookAt(c); renderer.render(scene, cam); return canvas.toDataURL('image/png'); };
+window.names = Object.keys(ITEMS); window.sceneReady = true;
+</script></body></html>

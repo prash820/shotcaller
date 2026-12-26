@@ -1,0 +1,523 @@
+[
+ {
+  "id": "skill-anatomy",
+  "kind": "capability",
+  "name": "Anatomy",
+  "job": "Builds detailed, interactive isometric SVG figures that explain a technical idea as a real physical object.",
+  "makes": [
+   "isometric SVG figure",
+   "interactive explainer diagram",
+   "WebGL shader effect inside a drawing",
+   "A4 PDF poster or handout"
+  ],
+  "origin": "third-party",
+  "author": "Ryan (copyright line in LICENSE)",
+  "licence": "MIT License",
+  "source_url": "https://github.com/wheresryan22/anatomy.git",
+  "can_redistribute": "yes-with-notice, MIT: keep the copyright and permission notice in copies",
+  "commercial_use": "yes",
+  "gates": [
+   "licence"
+  ],
+  "notes": [
+   "SKILL.md front matter also states license: MIT.",
+   "Needs Node.js 20.10 or later, and Chrome or Chromium for its checks.",
+   "It can publish a figure to an outside community gallery when asked; that is an outward step."
+  ]
+ },
+ {
+  "id": "skill-antialgorithm",
+  "kind": "capability",
+  "name": "antialgorithm",
+  "job": "Stops the safe, average first pick when a creative choice is left open, using a rule and a seed script.",
+  "makes": [
+   "creative direction for ideas, names, visual style, colour, layout and copy"
+  ],
+  "origin": "third-party",
+  "author": "mankidev (copyright line in LICENSE)",
+  "licence": "MIT License",
+  "source_url": "github.com/mankidev/antialgorithm",
+  "can_redistribute": "yes-with-notice, MIT: keep the copyright and permission notice in copies",
+  "commercial_use": "yes",
+  "gates": [
+   "licence"
+  ],
+  "notes": [
+   "SOURCE.txt: installed 18 Nov 2026 at commit ff7c3c4 (MIT).",
+   "No .git folder in the local copy; the URL is from SOURCE.txt and README.md.",
+   "Its scripts use no network and write only history.jsonl in the skill folder."
+  ]
+ },
+ {
+  "id": "skill-agent-reach",
+  "kind": "capability",
+  "name": "agent-reach",
+  "job": "Searches and reads web pages and social platforms by calling command-line tools such as curl with Jina, gh, yt-dlp, xreach and mcporter.",
+  "makes": [
+   "research text",
+   "page and video transcripts"
+  ],
+  "origin": "third-party",
+  "author": "Agent Eyes (copyright line in LICENSE); SKILL.md says it is derived from Agent Reach by Agent Eyes",
+  "licence": "MIT License",
+  "source_url": "https://github.com/Panniantong/Agent-Reach",
+  "can_redistribute": "yes-with-notice, MIT: keep the copyright and permission notice in copies",
+  "commercial_use": "yes",
+  "gates": [
+   "licence",
+   "download"
+  ],
+  "notes": [
+   "The local skill is a derived version; the files do not name who made the derived version.",
+   "No .git folder; the URL is the upstream link written in SKILL.md.",
+   "It calls outside services and tools, each with its own terms."
+  ]
+ },
+ {
+  "id": "engine-local-ai-video",
+  "kind": "capability",
+  "name": "Local AI video (LTX on a Mac)",
+  "job": "Renders a short AI video clip on a Mac from a real first-frame photo and a prompt, and extends landscape photos to portrait first frames.",
+  "makes": [
+   "3 to 4 second image-to-video clips",
+   "portrait first frames from landscape photos"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, our scripts have no licence file; the models are third-party and are not ours to pass on",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence",
+   "download",
+   "paid"
+  ],
+  "third_party_parts": [
+   "LTX-2.3 and LTX-2.5 model weights from Hugging Face (about 23 GB and more)",
+   "Gemma 3 12B 4-bit text encoder (8.1 GB)",
+   "mlx-video-with-audio package and an outside runner for LTX-2.5"
+  ],
+  "notes": [
+   "README: the LTX-2 licence is free under 10 million dollars revenue and claims no rights in outputs. Read the licence itself before selling.",
+   "README: anything published must be disclosed as machine-generated.",
+   "The portrait fill step used a paid image model (0.76 credits a fill on 7 Nov 2026).",
+   "Blur number plates and small text in the first frame; the model redraws text as it moves.",
+   "Keep clips to about 3 seconds; ground textures drift after that."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-blueprint",
+  "kind": "capability",
+  "name": "Blueprint film",
+  "job": "Draws a portrait technical blueprint sheet in a web page and renders it frame by frame in headless Chromium, with geometry cut from 3D meshes.",
+  "makes": [
+   "blueprint and technical drawing films",
+   "section and plan drawings from STL meshes",
+   "stills"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found for our files; MIT for the vendored draw.js and paper.js",
+  "source_url": null,
+  "can_redistribute": "yes-with-notice, vendored code is MIT and needs its notice; our own files have no licence file yet",
+  "commercial_use": "yes for the vendored MIT code; unknown for the fonts",
+  "gates": [
+   "licence"
+  ],
+  "third_party_parts": [
+   "vendor/draw.js and vendor/paper.js from Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar, styles/blueprint/demo, commit 00a7f9e), MIT, (c) 2026 Lemomo (LemoLab); draw.js changed for 1080x1920",
+   "Fonts: Architects Daughter, B612 and B612 Mono (no licence file in the folder)",
+   "playwright-core, loaded from another local project"
+  ],
+  "notes": [
+   "geom.py is written for one product's meshes and local paths; it needs a general input before sharing.",
+   "render.mjs makes stills and video.mjs makes frames from window.render(t)."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-cabin3d",
+  "kind": "capability",
+  "name": "Cabin 3D",
+  "job": "Builds a generic five-seat car cabin as a white model in Blender, roof cut away, and exports airflow streamline paths for a film.",
+  "makes": [
+   "white-model cabin stills",
+   "airflow streamline films",
+   "plan and side sheets of a car model"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, no licence file; cabin.py is all ours, mustang.py needs a CC BY 4.0 model",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence"
+  ],
+  "third_party_parts": [
+   "mustang.py loads a 1965 Ford Mustang Convertible model by Kristian LaGrange from Sketchfab, CC BY 4.0 (the model is not in this folder)"
+  ],
+  "notes": [
+   "cabin.py has no brand and no logos: a parametric shell, four windows, five seats, a dashboard with vents.",
+   "Stills draw streamlines as 3D tubes; the film draws them in 2D from the exported paths and camera."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-carousel",
+  "kind": "capability",
+  "name": "Carousel slides",
+  "job": "Draws Instagram carousel slides in a clean type-led look from a small Python slide builder.",
+  "makes": [
+   "3:4 carousel slides at 1080x1440",
+   "contact sheets"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, no licence file; bundled fonts have no licence file beside them",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence"
+  ],
+  "third_party_parts": [
+   "Bundled fonts: DM Mono, Instrument Serif, Inter, JetBrains Mono (no licence file in the folder)",
+   "It also reads macOS system fonts by path, which cannot be shipped"
+  ],
+  "notes": [
+   "build_series.py holds one brand's episodes; share carousel.py only."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-motion-glide",
+  "kind": "capability",
+  "name": "Glide motion explainer engine",
+  "job": "Renders a motion explainer on one stage with a real pinhole camera, 2.5D sprites with depth and parallax, and an optional Blender 3D world drawn through the same camera.",
+  "makes": [
+   "motion-design explainer reels at 1080x1920",
+   "2.5D camera moves with motion blur",
+   "3D studio world layer with a car"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, no licence file; the car model in the world layer is CC BY 4.0",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence"
+  ],
+  "third_party_parts": [
+   "world3d.py uses the Khronos glTF sample Car Concept (CC BY 4.0, built on a CC0 model by Unity Fan), cleaned of logos, plate and engine; the model is not in this folder",
+   "glide.py imports the carousel tool and its fonts"
+  ],
+  "notes": [
+   "Sprites are planes in 3D drawn with a sub-pixel perspective warp.",
+   "Fast frames are averaged over a half-frame shutter to match Blender.",
+   "The camera never freezes: a slow drift runs under every hold."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-blender-hdr-product-render",
+  "kind": "capability",
+  "name": "Blender HDR product render",
+  "job": "Builds a studio scene around a 3D model from one script, renders an orbit in Cycles with no window open, and encodes an HDR10 file plus an SDR copy.",
+  "makes": [
+   "HDR10 product orbit (Rec.2100 PQ, H.265 10-bit)",
+   "SDR copy (H.264)",
+   "landscape 4K or vertical 1080x1920"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, our scripts have no licence file yet; the test model is CC-BY-4.0 and needs its credit line",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence"
+  ],
+  "third_party_parts": [
+   "Test model: Bugatti Veyron 16.4 Super Sport - Lowpoly by andikapratamaw, Sketchfab, CC-BY-4.0 (https://sketchfab.com/3d-models/bugatti-veyron-164-super-sport-lowpoly-0ee4c65face949efa4500deb17c79150)",
+   "The model shows a car maker's badge. The notes say the CC licence covers the mesh, not the trademark, and ask for a review before publishing"
+  ],
+  "notes": [
+   "A factory reset of Blender also clears the GPU choice, and Cycles then renders on the CPU without saying so. Select the GPU after the reset and print the devices.",
+   "Render half-float EXR frames first, then encode HDR and SDR from them through Blender's colour pipeline; re-encode with libx265 for limited range and mastering metadata.",
+   "Cost measured: about 22.6 s a frame at 4K, about 3.7 s a frame at 1080x1920. Our render target is HDR at 1080, with no 4K pass.",
+   "Eevee was about 1 s a frame but lost the overhead light reflections and looked flat, so Cycles is used.",
+   "A low-poly model breaks reflections into facets; check HDR by file tags and peak luma code, and say when nobody has watched the file."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-blender-street-world",
+  "kind": "capability",
+  "name": "Blender procedural street world",
+  "job": "Builds a dressed night street scene (street, building, shop, awning, board, wires, lights, mist, camera) from one script plus downloaded CC0 assets, for a slow camera move through one world.",
+  "makes": [
+   "night street world clips at 1080x1920",
+   "HDR10 and SDR files",
+   "stills"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, our scripts have no licence file yet; the Poly Haven assets are CC0 per the notes",
+  "commercial_use": "unknown",
+  "gates": [
+   "download",
+   "paid"
+  ],
+  "third_party_parts": [
+   "56 models, 11 materials and one night sky from Poly Haven, all CC0, no credit required (261 MB, fetched by fetch.py)",
+   "Optional cloud render on Google Colab through its command-line tool, billed in compute units"
+  ],
+  "notes": [
+   "One script builds the whole place; shop names on boards are made up, so no real marks appear.",
+   "Run Blender outside the command sandbox so it gets the GPU.",
+   "Cloud render: use a timeout of 0, because the default fails after 30 s without output, and always stop the session, because an idle machine burns units.",
+   "Measured on a cloud L4: 192 frames in 32 minutes, about 10 s a frame, 1.15 units for the session.",
+   "The paid gate applies only if the cloud render is used; the download gate is the asset fetch."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-blender-one-take-camera",
+  "kind": "capability",
+  "name": "Blender one-take camera with engine hand-over",
+  "job": "Walks a first-person camera through the street world in one continuous take, rendering outdoors in Eevee and the dark interior in Cycles, with a dissolve between them.",
+  "makes": [
+   "first-person walk-through films at 1080x1920, 30 fps",
+   "one-take or multi-shot versions",
+   "HDR10 and SDR files"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, our scripts have no licence file yet; six Sketchfab models are CC BY 4.0 and need the credit line when published",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence",
+   "download",
+   "paid"
+  ],
+  "third_party_parts": [
+   "Six Sketchfab models, all CC BY 4.0, modified; the notes say the credit line is required when published: Indian blue bus by HXOBLADE; indian_ Yatri Pratikshalaya 3D Model by Mohit_3dWorld; Vintage Copper Tea Boiler (Indian Style) by Praveen Kumar; Wooden Bench ( Indian Tea Shop ) by speeddroners; Auto Rickshaw by rSquare; Indian Scooter 3d model low poly by Shiveloper",
+   "The Poly Haven CC0 assets of the street world",
+   "The bus keeps its model's own lettering and a placeholder plate",
+   "Part of the interior was rendered on a cloud GPU"
+  ],
+  "notes": [
+   "Four separate shots felt like the film stopped and jumped at each join; one continuous take with no stops at waypoints fixed it.",
+   "Drive the camera with a spline through timed waypoints for eye and gaze, and ease the lens wider indoors (20 mm to 17 mm).",
+   "Eevee leaves the interior too dark, so hand over to Cycles there, with a 1 second dissolve as the camera steps through the door.",
+   "Frames can be split across machines; check consecutive frames across the hand-over for a visible step.",
+   "The Blender video encode stalled when another Blender job was running; run it alone."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "engine-blender-narrated-story",
+  "kind": "capability",
+  "name": "Blender narrated story with word-timed cuts",
+  "job": "Makes a narrated story reel in the Blender street world: a voice take is timed word by word, each shot starts on its anchor words, and one-word captions are burned in.",
+  "makes": [
+   "narrated story reels with a simple doll cast",
+   "word-timed shot cuts",
+   "one-word captions"
+  ],
+  "origin": "ours",
+  "author": null,
+  "licence": "none found",
+  "source_url": null,
+  "can_redistribute": "unknown, our scripts have no licence file yet; it reuses the one-take world and its CC BY 4.0 models",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence",
+   "paid"
+  ],
+  "third_party_parts": [
+   "The world and models of the one-take pipeline (CC BY 4.0 and CC0 assets)",
+   "Voice made with a paid speech service",
+   "Word times from whisper-cli"
+  ],
+  "notes": [
+   "Get word times from the mastered voice and check that the word count matches the script before timing anything.",
+   "Each shot starts on anchor words listed in a text file, so the cut follows the voice.",
+   "A frame costs about 4 s whatever its size or sample count, because the time is scene set-up; two render processes was the best number and four was slower.",
+   "When ffmpeg has no drawtext, draw the captions with Pillow in the finishing step.",
+   "An open mouth drawn as a red ball reads as a clown nose; keep it small and dark."
+  ],
+  "status": "described, code not in this repo"
+ },
+ {
+  "id": "pointer-code-made-film-styles",
+  "kind": "capability",
+  "name": "Lemo-Opuscar: 99 code-made film styles",
+  "job": "A collection of 99 film styles, each a style prompt plus a demo film drawn entirely in code: a web page rendered frame by frame in headless Chromium and encoded with ffmpeg, with no video model.",
+  "makes": [
+   "code-drawn films in 99 looks, grouped as edit and documentary, painting, sketch and board, crafts, print and type, line diagrams, cartoons, games, film and tape, screens, light and lines, 3D and miniature, evidence, data and maps"
+  ],
+  "origin": "third-party",
+  "author": "Lemomo (LemoLab)",
+  "licence": "Code: MIT. Style docs: CC BY-NC, plus a permission to follow and adapt them for our own films. Demo films: CC BY 4.0.",
+  "source_url": "github.com/lemomo-ai/lemo-opuscar",
+  "can_redistribute": "no, link only",
+  "commercial_use": "yes for the code and for films made with it; no for the style docs without a commercial licence",
+  "gates": [
+   "licence"
+  ],
+  "licences": {
+   "code": "MIT; keep the copyright line 'Copyright (c) 2026 Lemomo (LemoLab)' and the MIT text when code is borrowed",
+   "docs": "CC BY-NC, plus a permission to follow and adapt them for our own films",
+   "demo_films": "CC BY 4.0; share with credit"
+  },
+  "style_descriptions_commercial_reuse": "no. The notes say never to put the style docs or image prompts, whole, in part or adapted, into a product or service run for commercial advantage, or sell them, without the maker's commercial licence.",
+  "notes": [
+   "Films made with it are ours, commercial films included, and need no credit.",
+   "Our local notes on the 99 styles are summaries in our own words of CC BY-NC docs. Treat them as adapted docs: do not publish or sell them in the index. Link to the project instead.",
+   "The mascot character in some demos and six demo narrations are excluded from any licence and must not be reused.",
+   "Fonts, samples and footage in the demos keep their own terms; two styles were contributed by named outside authors.",
+   "Every demo is 1920x1080 and about 80 hardcode the width, so a vertical version is a new layout, not a crop."
+  ]
+ },
+ {
+  "id": "pointer-scrapecreators-api",
+  "kind": "capability",
+  "name": "ScrapeCreators API",
+  "job": "Returns an Instagram account's reels with play counts and other numbers, used to find a reference account's outlier reels.",
+  "makes": [
+   "reel data: play, like and comment counts, duration, caption"
+  ],
+  "origin": "third-party",
+  "author": null,
+  "licence": "unknown",
+  "source_url": "https://api.scrapecreators.com/v1/instagram/user/reels?handle=<handle>",
+  "can_redistribute": "no, link only",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence",
+   "paid"
+  ],
+  "notes": [
+   "Each call costs 1 credit and needs an API key.",
+   "The play counts are Instagram-only and read lower than the profile grid."
+  ]
+ },
+ {
+  "id": "pointer-scrapecreators-skills",
+  "kind": "capability",
+  "name": "ScrapeCreators social media research skills",
+  "job": "Describes how to find outlier posts: baseline the account's median, flag posts at several times it, then explain why each one worked.",
+  "makes": [
+   "research method for outlier posts"
+  ],
+  "origin": "third-party",
+  "author": null,
+  "licence": "unknown",
+  "source_url": "github.com/ScrapeCreators/social-media-research-skills",
+  "can_redistribute": "no, link only",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence"
+  ],
+  "notes": [
+   "Not installed; only the method is followed."
+  ]
+ },
+ {
+  "id": "pointer-yt-dlp",
+  "kind": "capability",
+  "name": "yt-dlp",
+  "job": "Downloads public videos and reads their metadata from the command line.",
+  "makes": [
+   "reference video files for analysis",
+   "video metadata"
+  ],
+  "origin": "third-party",
+  "author": null,
+  "licence": "unknown",
+  "source_url": null,
+  "can_redistribute": "no, link only",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence",
+   "download"
+  ],
+  "notes": [
+   "Reference downloads are for analysis only and need the person's go-ahead each time."
+  ]
+ },
+ {
+  "id": "pointer-sloosh",
+  "kind": "capability",
+  "name": "Sloosh (voice and image generation)",
+  "job": "Makes voice-over takes in a chosen voice and studio image plates with an image model, through an app or its MCP voice tools.",
+  "makes": [
+   "voice-over audio",
+   "AI studio image plates"
+  ],
+  "origin": "third-party",
+  "author": null,
+  "licence": "unknown",
+  "source_url": null,
+  "can_redistribute": "no, link only",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence",
+   "paid"
+  ],
+  "notes": [
+   "Paid in credits: an image plate was about 0.38 credits at 2K.",
+   "Paid calls need the person's go-ahead."
+  ]
+ },
+ {
+  "id": "pointer-faster-whisper",
+  "kind": "capability",
+  "name": "faster-whisper",
+  "job": "Transcribes a voice take into word times so captions and cuts can follow the words.",
+  "makes": [
+   "word-level timings"
+  ],
+  "origin": "third-party",
+  "author": null,
+  "licence": "unknown",
+  "source_url": null,
+  "can_redistribute": "no, link only",
+  "commercial_use": "unknown",
+  "gates": [
+   "licence"
+  ]
+ },
+ {
+  "id": "pointer-ltx-video-model",
+  "kind": "capability",
+  "name": "LTX-2.3 and LTX-2.5 video models",
+  "job": "Image-to-video models that run locally on a Mac to make short clips from a first frame and a prompt.",
+  "makes": [
+   "short AI video clips"
+  ],
+  "origin": "third-party",
+  "author": "Lightricks",
+  "licence": "LTX-2 licence (Lightricks). Our notes say it is free under 10 million dollars revenue and claims no rights in outputs.",
+  "source_url": null,
+  "can_redistribute": "no, link only",
+  "commercial_use": "yes under 10 million dollars revenue, per our notes; read the licence text before selling",
+  "gates": [
+   "licence",
+   "download"
+  ],
+  "notes": [
+   "Weights are tens of gigabytes from Hugging Face.",
+   "Outputs must be disclosed as machine-generated when published."
+  ]
+ }
+]

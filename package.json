@@ -1,0 +1,8 @@
+{
+  "name": "shotcaller",
+  "type": "module",
+  "description": "An open index of short-video edit styles, formats, tools and checks that an AI agent can pick from, with a kit that builds them.",
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}
