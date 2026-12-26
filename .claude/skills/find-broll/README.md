@@ -1,6 +1,6 @@
 # 🎬 B-Roll Finder
 
-![b-roll-finder](./banner.png)
+![b-roll-finder](https://raw.githubusercontent.com/louisedesadeleer/b-roll-finder/main/banner.png)
 
 **An agent skill that sources accurate, on-brand b-roll for talking-head video — and places each cutaway on the exact word.**
 
