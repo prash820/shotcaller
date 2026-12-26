@@ -1,6 +1,6 @@
 ---
 name: reel-chart
-description: Build an animated chart beat for a reel where the axis itself moves: bars grow, the scale stretches, and the axis changes meaning mid-shot. Use when a script compares values across years or categories and a stack of objects would not show the relationship.
+description: "Build an animated chart beat for a reel where the axis itself moves: bars grow, the scale stretches, and the axis changes meaning mid-shot. Use when a script compares values across years or categories and a stack of objects would not show the relationship."
 ---
 
 # Chart beat

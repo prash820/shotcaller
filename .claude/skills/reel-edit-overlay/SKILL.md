@@ -1,6 +1,6 @@
 ---
 name: reel-edit-overlay
-description: Add the edit layer to a reel: the hook title card, two-word captions timed to the voice, pop-up objects on nouns, and the end card with sources. Use when captions need writing or retiming, when the title card looks weak, when text overlaps the picture, or when someone wants a reel to "feel edited" like a creator's short.
+description: "Add the edit layer to a reel: the hook title card, two-word captions timed to the voice, pop-up objects on nouns, and the end card with sources. Use when captions need writing or retiming, when the title card looks weak, when text overlaps the picture, or when someone wants a reel to \"feel edited\" like a creator's short."
 ---
 
 # The edit layer
